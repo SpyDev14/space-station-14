@@ -7,7 +7,7 @@ namespace Content.Shared.Construction.Steps
     [DataDefinition]
     public sealed partial class ToolConstructionGraphStep : ConstructionGraphStep
     {
-        [DataField(required:true)]
+        [DataField(required: true)]
         public ProtoId<ToolQualityPrototype> Tool;
 
         [DataField]

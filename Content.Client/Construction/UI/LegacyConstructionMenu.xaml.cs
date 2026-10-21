@@ -16,9 +16,9 @@ namespace Content.Client.Construction.UI
     /// <summary>
     /// This is the interface for a UI View of the construction window. The point of it is to abstract away the actual
     /// UI controls and just provide higher level operations on the entire window. This View is completely passive and
-    /// just raises events to the outside world. This class is controlled by the <see cref="ConstructionMenuPresenter"/>.
+    /// just raises events to the outside world. This class is controlled by the <see cref="LegacyConstructionMenuPresenter"/>.
     /// </summary>
-    public interface IConstructionMenuView : IDisposable
+    public interface ILegacyConstructionMenuView : IDisposable
     {
         // It isn't optimal to expose UI controls like this, but the UI control design is
         // questionable so it can't be helped.
@@ -37,7 +37,7 @@ namespace Content.Client.Construction.UI
         ItemList RecipeStepList { get; }
 
         event EventHandler<(string search, string catagory)> PopulateRecipes;
-        event EventHandler<ConstructionMenu.ConstructionMenuListData?> RecipeSelected;
+        event EventHandler<LegacyConstructionMenu.ConstructionMenuListData?> RecipeSelected;
         event EventHandler RecipeFavorited;
         event EventHandler<bool> BuildButtonToggled;
         event EventHandler<bool> EraseButtonToggled;
@@ -69,8 +69,9 @@ namespace Content.Client.Construction.UI
         #endregion
     }
 
+
     [GenerateTypedNameReferences]
-    public sealed partial class ConstructionMenu : DefaultWindow, IConstructionMenuView
+    public sealed partial class LegacyConstructionMenu : DefaultWindow, ILegacyConstructionMenuView
     {
         public bool BuildButtonPressed
         {
@@ -92,7 +93,10 @@ namespace Content.Client.Construction.UI
             set => MenuGridViewButton.Pressed = value;
         }
 
-        public ConstructionMenu()
+        private Building.BuildingMenu _buildingMenu;
+        private Crafting.CraftingMenu _craftingMenu;
+
+        public LegacyConstructionMenu()
         {
             SetSize = new Vector2(560, 450);
             MinSize = new Vector2(560, 320);
@@ -152,6 +156,11 @@ namespace Content.Client.Construction.UI
 
             MenuGridViewButton.OnPressed += _ =>
                 PopulateRecipes?.Invoke(this, (SearchBar.Text, Categories[OptionCategories.SelectedId]));
+
+            _buildingMenu = new();
+            _craftingMenu = new();
+            OpenNewBuildingMenuBtn.OnPressed += _ => _buildingMenu.Open();
+            OpenNewCraftingMenuBtn.OnPressed += _ => _craftingMenu.Open();
         }
 
         public event EventHandler? ClearAllGhosts;
@@ -281,8 +290,6 @@ namespace Content.Client.Construction.UI
         {
             NextRecipeInHistoryButton.Disabled = !enabled;
         }
-
-
 
         public void UpdateGridViewButtonStyle(BaseButton button, bool selected)
         {

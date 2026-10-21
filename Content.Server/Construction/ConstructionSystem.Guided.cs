@@ -27,7 +27,7 @@ namespace Content.Server.Construction
             if (!ProtoMan.TryIndex(msg.ConstructionId, out ConstructionPrototype? prototype))
                 return;
 
-            if (GetGuide(prototype) is { } guide)
+            if (GetLegacyGuide(prototype) is { } guide)
                 RaiseNetworkEvent(new ResponseConstructionGuide(msg.ConstructionId, guide), args.SenderSession.Channel);
         }
 
@@ -130,9 +130,34 @@ namespace Content.Server.Construction
                         edge.Steps[component.StepIndex].DoExamine(args);
                 }
             }
-
         }
 
+        private ConstructionGuide? GetGuide(ConstructionPrototype construction)
+        {
+            // If we've generated and cached this guide before, return it.
+            if (_guideCache.TryGetValue(construction, out var guide))
+                return guide;
+
+            // If the graph doesn't actually exist, do nothing.
+            if (!ProtoMan.Resolve(construction.Graph, out ConstructionGraphPrototype? graph))
+                return null;
+
+            // If either the start node or the target node are missing, do nothing.
+            if (GetNodeFromGraph(graph, construction.StartNode) is not { } startNode
+                || GetNodeFromGraph(graph, construction.TargetNode) is not { } targetNode)
+                return null;
+
+            // If there's no path from start to target, do nothing.
+            if (graph.Path(construction.StartNode, construction.TargetNode) is not { } path
+                || path.Length == 0)
+                return null;
+
+            var entries = new List<ConstructionGuideEntry>();
+
+            guide = new ConstructionGuide(entries);
+            _guideCache[construction] = guide;
+            return guide;
+        }
 
         /// <summary>
         ///     Returns a <see cref="ConstructionGuide"/> for a given <see cref="ConstructionPrototype"/>,
@@ -142,7 +167,7 @@ namespace Content.Server.Construction
         ///                            from its starting node to its ending node to be able to generate a guide for it.</param>
         /// <returns>The guide for the given construction, or null if we can't pathfind from the start node to the
         ///          end node on that construction.</returns>
-        private ConstructionGuide? GetGuide(ConstructionPrototype construction)
+        private ConstructionGuide? GetLegacyGuide(ConstructionPrototype construction)
         {
             // NOTE: This method might be allocate a fair bit, but do not worry!
             // This method is specifically designed to generate guides once and cache the results,

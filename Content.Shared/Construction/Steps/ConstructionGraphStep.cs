@@ -13,6 +13,16 @@ namespace Content.Shared.Construction.Steps
         public IReadOnlyList<IGraphAction> Completed => _completed;
 
         public abstract void DoExamine(ExaminedEvent examinedEvent);
+
+        [Obsolete($"Use {nameof(GenerateGuideStepInfo)} instead")]
         public abstract ConstructionGuideEntry GenerateGuideEntry();
+
+        public virtual ConstructionGuideStepInfo? GenerateGuideStepInfo()
+        {
+#pragma warning disable CS0618
+            var entry = GenerateGuideEntry();
+#pragma warning restore CS0618
+            return ConstructionGuideStepInfo.FromEntry(entry);
+        }
     }
 }

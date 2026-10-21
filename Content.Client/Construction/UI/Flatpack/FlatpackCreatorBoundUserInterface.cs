@@ -2,7 +2,7 @@ using Content.Shared.Construction.Components;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
-namespace Content.Client.Construction.UI
+namespace Content.Client.Construction.UI.Flatpack
 {
     [UsedImplicitly]
     public sealed class FlatpackCreatorBoundUserInterface : BoundUserInterface
