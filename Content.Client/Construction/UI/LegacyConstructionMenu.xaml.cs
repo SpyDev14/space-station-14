@@ -93,9 +93,6 @@ namespace Content.Client.Construction.UI
             set => MenuGridViewButton.Pressed = value;
         }
 
-        private Building.BuildingMenu _buildingMenu;
-        private Crafting.CraftingMenu _craftingMenu;
-
         public LegacyConstructionMenu()
         {
             SetSize = new Vector2(560, 450);
@@ -157,10 +154,8 @@ namespace Content.Client.Construction.UI
             MenuGridViewButton.OnPressed += _ =>
                 PopulateRecipes?.Invoke(this, (SearchBar.Text, Categories[OptionCategories.SelectedId]));
 
-            _buildingMenu = new();
-            _craftingMenu = new();
-            OpenNewBuildingMenuBtn.OnPressed += _ => _buildingMenu.Open();
-            OpenNewCraftingMenuBtn.OnPressed += _ => _craftingMenu.Open();
+            OpenNewBuildingMenuBtn.OnPressed += _ => (new Building.BuildingMenu()).Open();
+            OpenNewCraftingMenuBtn.OnPressed += _ => (new Crafting.CraftingMenu()).Open();
         }
 
         public event EventHandler? ClearAllGhosts;

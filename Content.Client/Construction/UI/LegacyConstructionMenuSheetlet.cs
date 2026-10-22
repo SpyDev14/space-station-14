@@ -5,7 +5,7 @@ using static Content.Client.Stylesheets.StylesheetHelpers;
 
 namespace Content.Client.Construction.UI;
 [CommonSheetlet]
-public sealed class CraftingMenuSheetlet : Sheetlet<PalettedStylesheet>
+public sealed class LegacyConstructionMenuSheetlet : Sheetlet<PalettedStylesheet>
 {
     public override StyleRule[] GetRules(PalettedStylesheet sheet, object config)
     {

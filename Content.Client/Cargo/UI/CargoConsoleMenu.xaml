@@ -111,7 +111,8 @@
                               </PanelContainer.PanelOverride>
 
                               <BoxContainer Orientation="Vertical">
-                                  <ScrollContainer VerticalExpand="True">
+                                  <ScrollContainer VerticalExpand="True"
+                                                   HScrollEnabled="False">
                                       <BoxContainer Name="Requests"
                                           Orientation="Vertical"
                                           StyleClasses="transparentItemList"

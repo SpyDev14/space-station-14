@@ -50,14 +50,16 @@
         </BoxContainer>
         <BoxContainer Orientation="Vertical"
                       HorizontalExpand="True">
-            <BoxContainer Orientation="Horizontal">
+            <BoxContainer Orientation="Vertical">
                 <Button Name="MenuGridViewButton"
                         ToggleMode="True"
                         Text="{Loc construction-menu-grid-view}"/>
                 <Button Name="FavoriteButton"
                         Visible="false"/>
-                <Button Name="OpenNewBuildingMenuBtn"/>
-                <Button Name="OpenNewCraftingMenuBtn"/>
+                <Button Name="OpenNewBuildingMenuBtn"
+                        Text="Открыть меню строительства"/>
+                <Button Name="OpenNewCraftingMenuBtn"
+                        Text="Открыть меню крафта"/>
             </BoxContainer>
             <Control>
                 <BoxContainer Orientation="Vertical"

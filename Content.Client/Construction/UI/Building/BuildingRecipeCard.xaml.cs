@@ -14,7 +14,7 @@ namespace Content.Client.Construction.UI.Building;
 
 
 [GenerateTypedNameReferences]
-public sealed partial class BuildingRecipeCard : ContainerButton
+public sealed partial class BuildingRecipeCard : Button
 {
     public BuildingRecipeCard()
     {
