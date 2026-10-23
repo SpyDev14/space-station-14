@@ -1,11 +1,13 @@
 <Control xmlns="https://spacestation14.io"
          xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls">
     <controls:StripeBack HasBottomEdge="False">
-        <BoxContainer Orientation="Horizontal" Align="End" Margin="2">
+        <BoxContainer Orientation="Horizontal" Margin="2">
             <Button Name="DefaultButton"
                     Text="{Loc 'ui-options-default'}"
                     TextAlign="Center"
                     Margin="8 0" />
+            
+            <Control HorizontalExpand="True"/>
 
             <Button Name="ResetButton"
                     Text="{Loc 'ui-options-reset-all'}"

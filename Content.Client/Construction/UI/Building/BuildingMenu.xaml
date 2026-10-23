@@ -40,6 +40,7 @@
                 <!--Tools & Actions-->
                 <PanelContainer StyleClasses="AngleRect">
                     <HBox Margin="10">
+                        <!-- Ingore any below, i just add styles here without special StyleRule -->
                         <!--ButtonBig style class was added by code-->
                         <!--(style & XAML system too weak for make it good)-->
                         <!--I mean in CSS, I would create a local style (only for the
@@ -48,9 +49,9 @@
                         tools for this, and I don't want to add a global style with
                         a huge name.-->
 
-                        <Button Name="ClearAllBtn" />
-                        <Button Name="SelectPipetteToolBtn" />
-                        <Button Name="SelectEraseToolBtn" />
+                        <Button Name="ClearAllBtn" StyleClasses="ButtonBig" />
+                        <Button Name="SelectPipetteToolBtn" StyleClasses="ButtonBig" />
+                        <Button Name="SelectEraseToolBtn" StyleClasses="ButtonBig" />
                     </HBox>
                 </PanelContainer>
 
@@ -59,9 +60,9 @@
                     <HBox Margin="10">
                         <!--Similarly-->
                         <Button Name="RotateCWBtn"
-                                StyleClasses="OpenRight"/>
+                                StyleClasses="OpenRight ButtonBig"/>
                         <Button Name="RotateСCWBtn"
-                                StyleClasses="OpenRight"/>
+                                StyleClasses="OpenRight ButtonBig"/>
                     </HBox>
                 </PanelContainer>
             </HBox>
