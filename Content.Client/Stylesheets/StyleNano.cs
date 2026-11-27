@@ -726,13 +726,6 @@ namespace Content.Client.Stylesheets
                     .Pseudo(ContainerButton.StylePseudoClassDisabled)
                     .Prop(Control.StylePropertyModulateSelf, new Color(10, 10, 12)),
 
-                // Main menu: also make those buttons slightly more separated.
-                new StyleRule(new SelectorElement(typeof(BoxContainer), null, "mainMenuVBox", null),
-                    new[]
-                    {
-                        new StyleProperty(BoxContainer.StylePropertySeparation, 2),
-                    }),
-
                 // Fancy LineEdit
                 new StyleRule(new SelectorElement(typeof(LineEdit), null, null, null),
                     new[]

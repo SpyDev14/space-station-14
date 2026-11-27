@@ -17,7 +17,6 @@ public sealed partial class MainMenuControl : Control
     [Dependency] private IRobustRandom _random = default!;
 
     public const string StyleIdentifierMainMenu = "mainMenu";
-    public const string StyleIdentifierMainMenuVBox = "mainMenuVBox";
 
     private static readonly ProtoId<ParallaxPrototype>[] Parallaxes =
     [
